@@ -1,0 +1,30 @@
+# Codemagic build config - Mac chara IPA bananor jonno
+# https://codemagic.io e GitHub diye login kore ei repo add koro
+workflows:
+  ios-ipa:
+    name: iOS IPA Build
+    instance_type: mac_mini_m2
+    max_build_duration: 60
+    environment:
+      xcode: latest
+      cocoapods: default
+    scripts:
+      - name: Install XcodeGen
+        script: brew install xcodegen
+      - name: Generate Xcode project
+        script: xcodegen generate
+      - name: Build IPA (no signing - Sideloadly diye sign korba)
+        script: |
+          xcodebuild -project MyKeyboard.xcodeproj \
+            -scheme MyKeyboard \
+            -configuration Release \
+            -destination 'generic/platform=iOS' \
+            -archivePath build/MyKeyboard.xcarchive \
+            CODE_SIGNING_ALLOWED=NO \
+            archive
+          mkdir -p Payload
+          cp -r build/MyKeyboard.xcarchive/Products/Applications/MyKeyboard.app Payload/
+          zip -r MyKeyboard.ipa Payload
+    artifacts:
+      - MyKeyboard.ipa
+      - build/MyKeyboard.xcarchive
