@@ -1,0 +1,35 @@
+# XcodeGen spec - Mac chara Codemagic e build korar jonno
+# Codemagic e pre-build script e `xcodegen generate` chalale
+# ei file theke .xcodeproj auto banabe
+name: MyKeyboard
+options:
+  bundleIdPrefix: com.talha
+  deploymentTarget:
+    iOS: "16.0"
+targets:
+  MyKeyboard:
+    type: application
+    platform: iOS
+    sources:
+      - path: ContainerApp
+        excludes:
+          - Info.plist
+    info:
+      path: ContainerApp/Info.plist
+    settings:
+      PRODUCT_BUNDLE_IDENTIFIER: com.talha.mykeyboard
+      INFOPLIST_FILE: ContainerApp/Info.plist
+    dependencies:
+      - target: KeyboardExtension
+  KeyboardExtension:
+    type: app-extension
+    platform: iOS
+    sources:
+      - path: KeyboardExtension
+        excludes:
+          - Info.plist
+    info:
+      path: KeyboardExtension/Info.plist
+    settings:
+      PRODUCT_BUNDLE_IDENTIFIER: com.talha.mykeyboard.KeyboardExtension
+      INFOPLIST_FILE: KeyboardExtension/Info.plist
