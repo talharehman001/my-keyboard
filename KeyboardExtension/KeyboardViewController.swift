@@ -282,7 +282,7 @@ class KeyboardViewController: UIInputViewController {
         case .numbers:
             for (index, row) in numberRows.enumerated() {
                 if index == 2 {
-                    mainStack.addArrangedSubview(makeSymbolBottomRow(row: row, leftTitle: # +="))
+                    mainStack.addArrangedSubview(makeSymbolBottomRow(row: row, leftTitle: "# +="))
                 } else {
                     mainStack.addArrangedSubview(makeRow(keys: row, isLetterRow: false))
                 }
