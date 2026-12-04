@@ -25,6 +25,14 @@ workflows:
           mkdir -p Payload
           cp -r build/MyKeyboard.xcarchive/Products/Applications/MyKeyboard.app Payload/
           zip -r MyKeyboard.ipa Payload
+      - name: Verify extension plist has NSExtension
+        script: |
+          EXT_PLIST="build/MyKeyboard.xcarchive/Products/Applications/MyKeyboard.app/PlugIns/KeyboardExtension.appex/Info.plist"
+          echo "Extension plist:"
+          /usr/libexec/PlistBuddy -c "Print :NSExtension:NSExtensionPointIdentifier" "$EXT_PLIST"
+          /usr/libexec/PlistBuddy -c "Print :CFBundleIdentifier" "$EXT_PLIST"
+          /usr/libexec/PlistBuddy -c "Print :NSExtension:NSExtensionPrincipalClass" "$EXT_PLIST"
+          unzip -l MyKeyboard.ipa | grep -i "PlugIns\|Info.plist"
     artifacts:
       - MyKeyboard.ipa
       - build/MyKeyboard.xcarchive
