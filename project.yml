@@ -1,6 +1,9 @@
-# XcodeGen spec - Mac chara Codemagic e build korar jonno
-# Codemagic e pre-build script e `xcodegen generate` chalale
-# ei file theke .xcodeproj auto banabe
+# XcodeGen spec - Mac chara Codemagic / GitHub Actions e build korar jonno
+# NOTE: Extension er NSExtension XcodeGen er info.properties diye dite hobe.
+# Age Info.plist path + GENERATE_INFOPLIST_FILE: NO diyeo Xcode built
+# .appex plist e NSExtension aneni (GitHub Actions run #2 te promanito),
+# tai ekhon properties diye generate korano hocche, ar build er pore
+# PlistBuddy diyeo inject kora hocche (workflow / codemagic.yaml e).
 name: MyKeyboard
 options:
   bundleIdPrefix: com.talha
@@ -30,8 +33,17 @@ targets:
         excludes:
           - Info.plist
     info:
-      path: KeyboardExtension/Info.plist
+      properties:
+        CFBundlePackageType: XPC!
+        NSMicrophoneUsageDescription: Voice typing er jonno microphone lagbe.
+        NSSpeechRecognitionUsageDescription: Voice typing er jonno speech recognition lagbe.
+        NSExtension:
+          NSExtensionAttributes:
+            IsASCIICapable: false
+            PrefersRightToLeft: false
+            PrimaryLanguage: en-US
+            RequestsOpenAccess: true
+          NSExtensionPointIdentifier: com.apple.keyboard-service
+          NSExtensionPrincipalClass: $(PRODUCT_MODULE_NAME).KeyboardViewController
     settings:
       PRODUCT_BUNDLE_IDENTIFIER: com.talha.mykeyboard.KeyboardExtension
-      INFOPLIST_FILE: KeyboardExtension/Info.plist
-      GENERATE_INFOPLIST_FILE: NO
