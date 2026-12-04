@@ -52,6 +52,9 @@ jobs:
             /usr/libexec/PlistBuddy -c "Add :NSExtension:NSExtensionAttributes:IsASCIICapable bool false" "$EXT_PLIST"
             /usr/libexec/PlistBuddy -c "Add :NSExtension:NSExtensionAttributes:PrefersRightToLeft bool false" "$EXT_PLIST"
           fi
+          if ! /usr/libexec/PlistBuddy -c "Print :CFBundleDisplayName" "$EXT_PLIST" >/dev/null 2>&1; then
+            /usr/libexec/PlistBuddy -c "Add :CFBundleDisplayName string KeyboardExtension" "$EXT_PLIST"
+          fi
           mkdir -p Payload
           cp -r build/MyKeyboard.xcarchive/Products/Applications/MyKeyboard.app Payload/
           zip -r MyKeyboard.ipa Payload
