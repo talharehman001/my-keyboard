@@ -1,9 +1,11 @@
 # XcodeGen spec - Mac chara Codemagic / GitHub Actions e build korar jonno
 # NOTE: Extension er NSExtension XcodeGen er info.properties diye dite hobe.
 # Age Info.plist path + GENERATE_INFOPLIST_FILE: NO diyeo Xcode built
-# .appex plist e NSExtension aneni (GitHub Actions run #2 te promanito),
-# tai ekhon properties diye generate korano hocche, ar build er pore
-# PlistBuddy diyeo inject kora hocche (workflow / codemagic.yaml e).
+# .appex plist e NSExtension aneni (GitHub Actions run #2 te promanito).
+# Kintu info.properties ekla dile XcodeGen fail kore:
+# "Decoding failed at path: Nothing found" (run #3-#6).
+# Tai path + properties dutai dite hobe, ar build er pore PlistBuddy
+# diyeo inject kora hocche (workflow / codemagic.yaml e).
 name: MyKeyboard
 options:
   bundleIdPrefix: com.talha
@@ -33,6 +35,7 @@ targets:
         excludes:
           - Info.plist
     info:
+      path: KeyboardExtension/Info.plist
       properties:
         CFBundlePackageType: XPC!
         NSMicrophoneUsageDescription: Voice typing er jonno microphone lagbe.
