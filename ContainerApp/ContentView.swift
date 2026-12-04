@@ -12,7 +12,7 @@ struct ContentView: View {
             VStack(alignment: .leading, spacing: 16) {
                 Text("⌨️ My Keyboard")
                     .font(.largeTitle.bold())
-                Text("iOS er moto keyboard + Voice Typing")
+                Text("iOS keyboard + Voice Typing + Clipboard + Themes + Resize")
                     .foregroundColor(.secondary)
 
                 Text("Enable korar niyom:")
@@ -47,7 +47,7 @@ struct ContentView: View {
                     .font(.caption)
                     .foregroundColor(.secondary)
 
-                Text("Voice Typing: Keyboard er mic 🎙️ button e chap dao, kotha bolo, text hoye jabe. Bangla bolte chaile KeyboardViewController.swift e speechLocale = \"bn-BD\" koro.")
+                Text("Notun v2: Keyboard er upore 📋 Clipboard, ⚙️ Settings, 🎨 Theme, ↕️ Size button ache. Clipboard e ager copy kora text tap korlei paste hobe. Theme e 8 ta color, Size e S/M/L/XL key height. Voice Typing: Mic 🎙️ er age \"বাং\" / \"EN\" button e chap diye Bangla ba English beche nao, tarpor mic e chap dao. Default Bangla.")
                     .font(.caption)
                     .foregroundColor(.secondary)
             }
