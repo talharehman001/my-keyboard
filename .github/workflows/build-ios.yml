@@ -40,6 +40,18 @@ jobs:
             -archivePath build/MyKeyboard.xcarchive \
             CODE_SIGNING_ALLOWED=NO \
             archive
+          EXT_PLIST="build/MyKeyboard.xcarchive/Products/Applications/MyKeyboard.app/PlugIns/KeyboardExtension.appex/Info.plist"
+          if ! /usr/libexec/PlistBuddy -c "Print :NSExtension:NSExtensionPointIdentifier" "$EXT_PLIST" >/dev/null 2>&1; then
+            echo "NSExtension missing in built plist, injecting it now"
+            /usr/libexec/PlistBuddy -c "Add :NSExtension dict" "$EXT_PLIST"
+            /usr/libexec/PlistBuddy -c "Add :NSExtension:NSExtensionPointIdentifier string com.apple.keyboard-service" "$EXT_PLIST"
+            /usr/libexec/PlistBuddy -c "Add :NSExtension:NSExtensionPrincipalClass string KeyboardExtension.KeyboardViewController" "$EXT_PLIST"
+            /usr/libexec/PlistBuddy -c "Add :NSExtension:NSExtensionAttributes dict" "$EXT_PLIST"
+            /usr/libexec/PlistBuddy -c "Add :NSExtension:NSExtensionAttributes:RequestsOpenAccess bool true" "$EXT_PLIST"
+            /usr/libexec/PlistBuddy -c "Add :NSExtension:NSExtensionAttributes:PrimaryLanguage string en-US" "$EXT_PLIST"
+            /usr/libexec/PlistBuddy -c "Add :NSExtension:NSExtensionAttributes:IsASCIICapable bool false" "$EXT_PLIST"
+            /usr/libexec/PlistBuddy -c "Add :NSExtension:NSExtensionAttributes:PrefersRightToLeft bool false" "$EXT_PLIST"
+          fi
           mkdir -p Payload
           cp -r build/MyKeyboard.xcarchive/Products/Applications/MyKeyboard.app Payload/
           zip -r MyKeyboard.ipa Payload
