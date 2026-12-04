@@ -19,6 +19,7 @@ targets:
     settings:
       PRODUCT_BUNDLE_IDENTIFIER: com.talha.mykeyboard
       INFOPLIST_FILE: ContainerApp/Info.plist
+      GENERATE_INFOPLIST_FILE: NO
     dependencies:
       - target: KeyboardExtension
   KeyboardExtension:
@@ -33,3 +34,4 @@ targets:
     settings:
       PRODUCT_BUNDLE_IDENTIFIER: com.talha.mykeyboard.KeyboardExtension
       INFOPLIST_FILE: KeyboardExtension/Info.plist
+      GENERATE_INFOPLIST_FILE: NO
