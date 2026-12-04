@@ -38,6 +38,8 @@ targets:
       path: KeyboardExtension/Info.plist
       properties:
         CFBundlePackageType: XPC!
+        CFBundleDisplayName: KeyboardExtension
+        CFBundleName: KeyboardExtension
         NSMicrophoneUsageDescription: Voice typing er jonno microphone lagbe.
         NSSpeechRecognitionUsageDescription: Voice typing er jonno speech recognition lagbe.
         NSExtension:
